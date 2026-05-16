@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rapat Orang Tua Santri - At-Taufiiqiyyah Bustanul Ma'arif</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        /* CSS VARIABLES */
+        :root {
+            --dark-green: #103720;
+            --light-green: #1A5431;
+            --gold: #D4AF37;
+            --light-gold: #F3E5AB;
+            --cream: #F9F6F0;
+            --white: #FFFFFF;
+            --text-dark: #333333;
+            --text-light: #666666;
+            --danger-soft: #FFF3CD;
+            --danger-text: #856404;
+        }
+
+        /* GLOBAL STYLES */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--cream);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            color: var(--dark-green);
+        }
+
+        section {
+            padding: 80px 20px;
+            position: relative;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        /* BUTTONS */
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .btn-gold {
+            background-color: var(--gold);
+            color: var(--white);
+        }
+
+        .btn-gold:hover {
+            background-color: transparent;
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border-color: var(--white);
+            color: var(--white);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--white);
+            color: var(--dark-green);
+        }
+
+        /* SECTION 1: HERO */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            /* Ganti URL di bawah dengan gambar pesantren asli */
+            background: linear-gradient(rgba(16, 55, 32, 0.8), rgba(16, 55, 32, 0.8)), url('https://images.unsplash.com/photo-1584551246679-0daf3d275d0f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover;
+            color: var(--white);
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+
+        .hero h2 {
+            font-size: 1.5rem;
+            color: var(--white);
+            font-family: 'Poppins', sans-serif;
+            font-weight: 300;
+            margin-bottom: 30px;
+        }
+
+        .hero .quote {
+            font-style: italic;
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            color: var(--cream);
+            opacity: 0.9;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        /* SECTION 2: ASRAMA */
+        .asrama-split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+            margin-bottom: 50px;
+        }
+
+        .asrama-img {
+            background: linear-gradient(135deg, var(--dark-green), var(--light-green));
+            height: 400px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            font-size: 4rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .asrama-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .asrama-list {
+            list-style: none;
+        }
+
+        .asrama-list li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .asrama-list i {
+            color: var(--gold);
+            margin-top: 5px;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+            border-bottom: 4px solid var(--gold);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+        }
+
+        .card i {
+            font-size: 2rem;
+            color: var(--dark-green);
+            margin-bottom: 15px;
+        }
+
+        .emotional-quote {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: var(--dark-green);
+            margin-top: 50px;
+            font-style: italic;
+        }
+
+        /* SECTION 3: UANG JAJAN */
+        .jajan-section {
+            background-color: var(--white);
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .concept-box {
+            background: var(--cream);
+            padding: 40px;
+            border-radius: 20px;
+            position: relative;
+        }
+
+        .concept-box.new {
+            background: var(--dark-green);
+            color: var(--white);
+        }
+
+        .concept-box.new h3, .concept-box.new p {
+            color: var(--white);
+        }
+
+        .warning-box {
+            background-color: var(--danger-soft);
+            color: var(--danger-text);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            font-size: 0.9rem;
+            border-left: 4px solid var(--gold);
+        }
+
+        .check-list {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .check-list li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .check-list i {
+            color: var(--gold);
+        }
+
+        /* SECTION 4: SYAHRIAH */
+        .financial-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 50px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+            max-width: 800px;
+            margin: 0 auto;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .counter-wrap {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .old-price {
+            font-size: 1.5rem;
+            color: var(--text-light);
+            text-decoration: line-through;
+        }
+
+        .new-price {
+            font-size: 3rem;
+            color: var(--dark-green);
+            font-weight: 700;
+        }
+
+        .icons-grid {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 30px;
+        }
+
+        .icon-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            color: var(--dark-green);
+        }
+
+        .icon-item i {
+            font-size: 1.5rem;
+            color: var(--gold);
+        }
+
+        /* SECTION 5: TABAYYUN */
+        .tabayyun {
+            text-align: center;
+            background-color: var(--dark-green);
+            color: var(--white);
+        }
+
+        .tabayyun h2 {
+            color: var(--gold);
+        }
+
+        .tabayyun-content {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .tabayyun i {
+            font-size: 3rem;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+
+        .big-quote {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--gold);
+            margin: 30px 0;
+            line-height: 1.4;
+        }
+
+        /* SECTION 6: PERPULANGAN */
+        .timeline {
+            max-width: 600px;
+            margin: 40px auto 0;
+            border-left: 3px solid var(--gold);
+            padding-left: 30px;
+        }
+
+        .timeline-item {
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -38px;
+            top: 0;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--dark-green);
+            border: 3px solid var(--gold);
+        }
+
+        .note-box {
+            background: var(--white);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 40px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        /* SECTION 7: PENUTUP */
+        .footer-section {
+            /* Ganti dengan gambar pesantren */
+            background: linear-gradient(rgba(16, 55, 32, 0.9), rgba(16, 55, 32, 0.9)), url('https://images.unsplash.com/photo-1577905166412-25988d8b671a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover fixed;
+            color: var(--white);
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        .footer-section h2 {
+            color: var(--gold);
+            margin-bottom: 30px;
+        }
+
+        .footer-section p {
+            max-width: 800px;
+            margin: 0 auto 40px;
+            font-size: 1.2rem;
+            line-height: 1.8;
+        }
+
+        .logo-placeholder {
+            width: 80px;
+            height: 80px;
+            background: var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 2rem;
+            color: var(--dark-green);
+        }
+
+        footer {
+            background: #0a2414;
+            color: var(--text-light);
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9rem;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .hero-btns { flex-direction: column; }
+            .asrama-split, .comparison-grid, .cards-grid { grid-template-columns: 1fr; }
+            .counter-wrap { flex-direction: column; gap: 10px; }
+            .icons-grid { flex-wrap: wrap; }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero" id="hero">
+        <div class="container" data-aos="fade-up" data-aos-duration="1500">
+            <h1>Rapat Orang Tua Santri</h1>
+            <h2>Pondok Pesantren At-Taufiiqiyyah Bustanul Ma'arif</h2>
+            <p class="quote">"Mendidik anak adalah menanam amal jariyah. Kesabaran hari ini adalah jembatan menuju surga-Nya kelak."</p>
+            <div class="hero-btns">
+                <a href="#asrama" class="btn btn-gold">Mulai Presentasi</a>
+                <a href="#tabayyun" class="btn btn-outline">Pusat Informasi</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="asrama">
+        <div class="container">
+            <div class="asrama-split">
+                <div class="asrama-content" data-aos="fade-right">
+                    <h2>Kondisi & Pembangunan Asrama</h2>
+                    <p style="margin-bottom: 20px;">Saat ini, pondok sedang dalam masa transisi dan pembangunan fisik untuk mengakomodasi kebutuhan santri yang terus bertambah.</p>
+                    <ul class="asrama-list">
+                        <li><i class="fas fa-tools"></i> <div><strong>Asrama Putri:</strong> Mengalami over capacity, saat ini sedang dalam proses percepatan pembangunan.</div></li>
+                        <li><i class="fas fa-campground"></i> <div><strong>Asrama Putra:</strong> Untuk sementara waktu diungsikan ke ruang kelas demi keamanan dan kenyamanan.</div></li>
+                        <li><i class="fas fa-hands-praying"></i> <div><strong>Dukungan:</strong> Kondisi darurat ini sangat membutuhkan kesabaran dan dukungan dari seluruh pihak.</div></li>
+                    </ul>
+                </div>
+                <div class="asrama-img" data-aos="fade-left">
+                    <i class="fas fa-building-user"></i>
+                </div>
+            </div>
+
+            <div class="cards-grid">
+                <div class="card" data-aos="fade-up" data-aos-delay="100">
+                    <i class="fas fa-heart"></i>
+                    <h3>Pengertian</h3>
+                    <p>Memahami keterbatasan fasilitas di masa pembangunan.</p>
+                </div>
+                <div class="card" data-aos="fade-up" data-aos-delay="200">
+                    <i class="fas fa-pray"></i>
+                    <h3>Doa</h3>
+                    <p>Mendoakan kelancaran pembangunan dan kesehatan santri.</p>
+                </div>
+                <div class="card" data-aos="fade-up" data-aos-delay="300">
+                    <i class="fas fa-hand-holding-dollar"></i>
+                    <h3>Kontribusi</h3>
+                    <p>Membantu melalui tertib administrasi tepat waktu.</p>
+                </div>
+            </div>
+
+            <p class="emotional-quote" data-aos="fade-up">"Tentunya kondisi ini bukan keadaan ideal, namun kami terus berikhtiar memberikan lingkungan terbaik bagi putra-putri bapak/ibu."</p>
+        </div>
+    </section>
+
+    <section class="jajan-section">
+        <div class="container">
+            <div style="text-align: center;" data-aos="fade-up">
+                <h2>Kebijakan Uang Jajan Santri</h2>
+                <p>Peralihan sistem untuk kemandirian dan transparansi.</p>
+            </div>
+
+            <div class="comparison-grid">
+                <div class="concept-box" data-aos="fade-right">
+                    <h3>Sistem Saldo Kantin (Lama)</h3>
+                    <p style="margin-top: 15px;"><strong>Tujuan Awal:</strong> Meminimalisir pemborosan, kehilangan uang, dan memudahkan pengawasan.</p>
+                    <p style="margin-top: 15px;"><strong>Fenomena yang Terjadi:</strong></p>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li>Pemborosan tetap terjadi</li>
+                        <li>Dugaan penyalahgunaan</li>
+                        <li>Dugaan kesalahan pencatatan</li>
+                    </ul>
+                    <div class="warning-box">
+                        <strong>Dampak:</strong> Munculnya informasi simpang siur yang menyudutkan pondok, bahkan mengarah pada fitnah.
+                    </div>
+                </div>
+
+                <div class="concept-box new" data-aos="fade-left">
+                    <h3>Sistem Mandiri (Baru)</h3>
+                    <p style="opacity: 0.8; font-size: 0.9rem;">*Opsional - hanya bagi yang berkenan</p>
+                    <ul class="check-list">
+                        <li><i class="fas fa-check-circle"></i> Sistem penyimpanan uang di kantin <strong>dihentikan</strong>.</li>
+                        <li><i class="fas fa-check-circle"></i> Sisa saldo akan <strong>dikembalikan</strong> kepada santri.</li>
+                        <li><i class="fas fa-check-circle"></i> Keuangan menjadi <strong>tanggung jawab pribadi</strong> santri.</li>
+                        <li><i class="fas fa-check-circle"></i> Pondok hanya dalam kapasitas <strong>mengawasi dan mengarahkan</strong>.</li>
+                        <li><i class="fas fa-check-circle"></i> Kantin <strong>tidak menerima kasbon</strong>.</li>
+                        <li><i class="fas fa-check-circle"></i> Tunggakan wajib dilunasi maksimal <strong>Bulan Juni</strong>.</li>
+                        <li><i class="fas fa-check-circle"></i> Transfer wajib melalui <strong>rekening resmi pondok</strong>.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container" data-aos="zoom-in">
+            <div class="financial-card">
+                <h2>Penyesuaian Syahriah Bulanan</h2>
+                
+                <div class="counter-wrap">
+                    <div class="old-price">Rp 200.000</div>
+                    <i class="fas fa-arrow-right" style="color: var(--gold); font-size: 1.5rem;"></i>
+                    <div class="new-price">Rp 250.000</div>
+                </div>
+
+                <p>Kenaikan ini merupakan langkah penyesuaian yang harus kami ambil karena meningkatnya kebutuhan operasional dan harga kebutuhan pokok pesantren secara umum.</p>
+
+                <div class="icons-grid">
+                    <div class="icon-item">
+                        <i class="fas fa-bolt"></i>
+                        <span>Listrik & Air</span>
+                    </div>
+                    <div class="icon-item">
+                        <i class="fas fa-utensils"></i>
+                        <span>Konsumsi</span>
+                    </div>
+                    <div class="icon-item">
+                        <i class="fas fa-broom"></i>
+                        <span>Kebersihan</span>
+                    </div>
+                    <div class="icon-item">
+                        <i class="fas fa-user-graduate"></i>
+                        <span>Operasional</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="tabayyun" id="tabayyun">
+        <div class="container">
+            <div class="tabayyun-content" data-aos="fade-up">
+                <i class="fas fa-comments"></i>
+                <h2>Tabayyun Sebelum Menyimpulkan</h2>
+                <p style="margin-top: 20px;">Banyak informasi mengenai pondok yang beredar di luar dari pihak-pihak yang tidak bertanggung jawab. Kami sangat menghimbau bapak/ibu untuk melakukan konfirmasi langsung.</p>
+                
+                <div class="big-quote">
+                    "Tidak semua informasi yang tersebar adalah kebenaran."
+                </div>
+                
+                <p style="margin-bottom: 30px;">Utamakan tabayyun dan komunikasi yang sehat demi menjaga silaturahmi.</p>
+                <a href="#" class="btn btn-gold">Hubungi Pihak Pondok</a>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <div style="text-align: center;" data-aos="fade-up">
+                <h2>Informasi Perpulangan</h2>
+                <p>Jadwal dan kebijakan kepulangan santri.</p>
+            </div>
+
+            <div class="timeline" data-aos="fade-up">
+                <div class="timeline-item">
+                    <h3>Pembagian Raport</h3>
+                    <p>Perpulangan santri akan dilaksanakan bersamaan dengan agenda pembagian raport akhir semester.</p>
+                </div>
+                <div class="timeline-item">
+                    <h3>Idul Adha</h3>
+                    <p>Mohon maaf, pada perayaan Idul Adha tahun ini <strong>tidak ada jadwal perpulangan</strong> bagi santri.</p>
+                </div>
+            </div>
+
+            <div class="note-box" data-aos="fade-up">
+                <i class="fas fa-shield-halved" style="color: var(--gold); font-size: 1.5rem; margin-bottom: 10px;"></i>
+                <p><strong>Catatan:</strong> Kebijakan ini dibuat demi menjaga efektivitas pembinaan karakter dan keamanan seluruh santri di lingkungan pesantren.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="footer-section">
+        <div class="container" data-aos="fade-up" data-aos-duration="1500">
+            <div class="logo-placeholder">
+                <i class="fas fa-mosque"></i>
+            </div>
+            <h2>Terima Kasih</h2>
+            <p>"Kami menyadari masih banyak kekurangan dalam pelayanan dan fasilitas. Namun dengan doa, dukungan, dan kebersamaan antara orang tua serta pihak pesantren, insyaAllah pendidikan putra-putri kita dapat berjalan menjadi jauh lebih baik dan penuh barokah."</p>
+            <p>Jazakumullah Khairan Katsiran.</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Pondok Pesantren At-Taufiiqiyyah Bustanul Ma'arif. All Rights Reserved.</p>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize Animate On Scroll
+        AOS.init({
+            once: true, // Animasi hanya berjalan sekali saat di-scroll
+            offset: 100 // Trigger animasi lebih awal
+        });
+
+        // Smooth Scroll for Anchor Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
